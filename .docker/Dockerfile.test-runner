@@ -1,0 +1,27 @@
+FROM mcr.microsoft.com/playwright:v1.40.0-alpine
+
+WORKDIR /app
+
+# Install Node.js
+RUN apk add --no-cache nodejs npm
+
+# Copy root package files
+COPY package.json package-lock.json ./
+
+# Copy test-framework package
+COPY test-framework/package.json ./test-framework/
+
+# Install dependencies with workspaces
+RUN npm install
+
+# Copy test-framework source
+COPY test-framework/src ./test-framework/src
+COPY test-framework/tests ./test-framework/tests
+COPY test-framework/playwright.config.ts ./test-framework/
+COPY test-framework/jest.config.js ./test-framework/
+COPY test-framework/tsconfig.json ./test-framework/
+
+# Create allure-results directory
+RUN mkdir -p /app/allure-results
+
+CMD ["npm", "run", "test:all", "--workspace=test-framework"]

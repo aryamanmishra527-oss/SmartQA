@@ -1,0 +1,44 @@
+{
+  "name": "smartqa",
+  "version": "1.0.0",
+  "description": "Enterprise-grade, full-stack test automation platform with AI-driven insights",
+  "private": true,
+  "license": "MIT",
+  "workspaces": [
+    "frontend",
+    "backend",
+    "test-framework"
+  ],
+  "scripts": {
+    "install:all": "npm install --workspaces",
+    "dev": "npm run dev --workspaces",
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces",
+    "format": "npm run format --workspaces",
+    "clean": "npm run clean --workspaces && rm -rf node_modules",
+    "docker:build": "docker-compose -f docker-compose.yml build",
+    "docker:up": "docker-compose -f docker-compose.yml up -d",
+    "docker:down": "docker-compose -f docker-compose.yml down",
+    "docker:logs": "docker-compose -f docker-compose.yml logs -f"
+  },
+  "keywords": [
+    "test-automation",
+    "playwright",
+    "api-testing",
+    "performance-testing",
+    "ci-cd",
+    "dashboard",
+    "enterprise"
+  ],
+  "devDependencies": {
+    "prettier": "^3.0.0",
+    "eslint": "^8.50.0",
+    "husky": "^8.0.0",
+    "lint-staged": "^15.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

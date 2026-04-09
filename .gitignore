@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+lerna-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-workspace
+
+# Testing
+coverage/
+.nyc_output/
+allure-results/
+allure-report/
+test-results/
+
+# Docker
+.dockerignore
+
+# Playwright
+.auth/
+videos/
+screenshots/
+
+# Temporary
+temp/
+tmp/
+*.tmp
